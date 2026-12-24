@@ -28,13 +28,13 @@
 				<span class="cv-date">September 2023 — Present · San Mateo</span>
 				<h4 id="agent-infrastructure">Senior Software Engineer · Agent Infrastructure</h4>
 				<span class="cv-date">June 2026 — Present</span>
-				<p>Built the Slack integration and Kubernetes infrastructure for an internal agent platform used by about 1,000 people a month. The agent gets tagged about 2,000 times a day in Slack.</p>
-				<p>Built a Kubernetes sandbox provider with agent-sandbox and gVisor. Wrote Temporal workflows to release idle sandboxes and reconnect each Slack session to its files in cloud storage.</p>
+				<p>Helped build a Slack-based agent and the Kubernetes infrastructure it runs on. About 1,000 people use it each month, and it gets tagged about 2,000 times a day. We also use the platform to power other agents, such as automatic model optimization and our software factory.</p>
+				<p>Built a Kubernetes sandbox provider with agent-sandbox and gVisor. Used Temporal to orchestrate the sandbox lifecycle and recycle sandboxes after just 2 minutes of inactivity.</p>
 				<p>Contributed to agent infrastructure for Build, Roblox’s tool for creating games from text prompts.</p>
 				<h4>Senior Software Engineer · ML Platform</h4>
 				<span class="cv-date">August 2025 — June 2026</span>
 				<p>Built an RDMA-enabled Ray environment that let the 3D foundation model team train in Roblox’s data center at lower cost than on AWS.</p>
-				<p>Integrated Coder with Ray so researchers could test code changes without rebuilding a container image. Used Seekable OCI (SOCI) to speed up workspace startup.</p>
+				<p>Integrated Coder with Ray so researchers could test code changes without rebuilding a container image.</p>
 				<h4>Software Engineer · ML Platform</h4>
 				<span class="cv-date">September 2023 — August 2025</span>
 				<p>Helped build active-active GPU inference clusters from scratch across multiple regions. Designed load balancing and automatic failover with AWS Application Load Balancers. Automated cluster setup with Terraform and Kubernetes and set up GitOps for model deployments with Argo CD.</p>
@@ -72,7 +72,7 @@
 			<h3>Ray Summit</h3>
 			<ul class="source-list">
 				{#each talks as talk}
-					<li><LinkPreview href={talk.url} title={talk.title} image={'/assets/projects/ray-' + talk.year + '.jpg'} source="Ray Summit" date={talk.year} description={talk.description} /></li>
+					<li><LinkPreview href={talk.url} title={talk.title} image={'/assets/publications/ray-summit-' + talk.year + '.webp'} source="Ray Summit" date={talk.year} description={talk.description} /></li>
 				{/each}
 			</ul>
 			<h3>Roblox Engineering</h3>

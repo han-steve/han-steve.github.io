@@ -2,7 +2,8 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" href="%sveltekit.assets%/favicon.png" />
+		<link rel="icon" type="image/png" sizes="96x96" href="%sveltekit.assets%/favicon.png" />
+		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
 		<link rel="preload" href="%sveltekit.assets%/assets/fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
@@ -13,11 +14,13 @@
 				try {
 					saved = localStorage.getItem('theme');
 				} catch {}
-				document.documentElement.dataset.theme =
+				const dark =
 					saved === 'dark' ||
-					(saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
-						? 'dark'
-						: 'light';
+					(saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+				document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+				// The browser's own chrome follows a remembered choice, not just the system setting.
+				for (const meta of document.querySelectorAll('meta[name="theme-color"]'))
+					meta.content = dark ? '#18181b' : '#ffffff';
 			})();
 		</script>
 		<!-- Critical entrance styles must exist before the first body paint. -->

@@ -146,7 +146,7 @@
 			svg: '/assets/icons/htmlcss.svg',
 			proficiency: 3 as const,
 			description:
-				'Can write sematic HTML and responsive CSS without AI. By the way are they programming languages?',
+				'Can write semantic HTML and responsive CSS without AI. By the way are they programming languages?',
 			type: 'language'
 		},
 		{
@@ -188,13 +188,26 @@
 	];
 </script>
 
-<Seo title="Steve Han" description="I build tools for training models and running agents at Roblox. At UT Austin I worked on imitation learning for humanoid robots." />
+<Seo
+	title="Steve Han"
+	description="I build tools for training models and running agents at Roblox. At UT Austin I worked on imitation learning for humanoid robots."
+	schema={{
+		'@type': 'Person',
+		name: 'Steve Han',
+		url: 'https://hansteve.com/',
+		jobTitle: 'Senior Software Engineer',
+		worksFor: { '@type': 'Organization', name: 'Roblox', url: 'https://about.roblox.com/' },
+		alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Texas at Austin' },
+		knowsLanguage: ['English', 'Chinese', 'Spanish'],
+		sameAs: ['https://www.linkedin.com/in/stevehan2001/', 'https://github.com/han-steve']
+	}}
+/>
 
 <p>
-	I'm currently building the Machine Learning Platform for the metaverse at <a
+	I'm currently building agent infrastructure for the metaverse at <a
 		class="link"
 		href="/experience/roblox/"><em>Roblox</em></a
-	>.
+	>, where I started on the Machine Learning Platform.
 </p>
 
 <p>

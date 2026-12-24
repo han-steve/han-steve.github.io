@@ -24,6 +24,7 @@ export interface Project {
 			caption: string;
 			replay?: { webm: string; mp4: string };
 		};
+		demo?: 'scooter-balance';
 	}[];
 	videos?: {
 		id?: string;
@@ -35,6 +36,11 @@ export interface Project {
 }
 
 export const thesisUrl = '/assets/publications/han-vr-teleoperation-thesis.pdf';
+
+// Square crops of `image`, sized for the 80–96px tile and its twin beside the sheet title.
+export const iconSizes = '(max-width: 450px) 80px, 96px';
+export const iconSet = (slug: string) =>
+	[192, 320].map((width) => `/assets/projects/icons/${slug}-${width}.webp ${width}w`).join(', ');
 
 export const talks = [
 	{
@@ -83,7 +89,7 @@ export const projects: Project[] = [
 				src: '/assets/video/trill-ramen.webm',
 				mp4: '/assets/video/trill-ramen.mp4',
 				title: 'Making ramen with a VR-controlled humanoid robot',
-				poster: '/assets/video/trill-ramen-poster.jpg',
+				poster: '/assets/video/trill-ramen-poster.webp',
 			}
 		]
 	},
@@ -133,7 +139,7 @@ export const projects: Project[] = [
 			{
 				id: 'OoZKp4ltCj0',
 				title: 'VoxCraft VR gameplay',
-				poster: '/assets/projects/voxcraft.png',
+				poster: '/assets/projects/voxcraft.webp',
 			}
 		]
 	},
@@ -166,7 +172,8 @@ export const projects: Project[] = [
 						webm: '/assets/projects/scooter/balance.webm',
 						mp4: '/assets/projects/scooter/balance.mp4'
 					}
-				}
+				},
+				demo: 'scooter-balance'
 			},
 			{
 				paragraphs: [
@@ -197,7 +204,7 @@ export const projects: Project[] = [
 			{
 				id: 'sbeGKYIU3LI',
 				title: 'Self-Steering Scooter — Reinforcement Learning',
-				poster: '/assets/projects/scooter-opening.jpg',
+				poster: '/assets/projects/scooter-opening.webp',
 			}
 		]
 	},
@@ -239,7 +246,7 @@ export const projects: Project[] = [
 			{
 				id: 'UmA7IK7rC7k',
 				title: 'DIY HomeKit-Enabled Smart Blinds with ESP32',
-				poster: '/assets/projects/sunrise-circuit-board.jpg',
+				poster: '/assets/projects/sunrise-circuit-board.webp',
 			}
 		]
 	}

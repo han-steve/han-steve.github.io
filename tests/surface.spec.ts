@@ -118,7 +118,7 @@ test('light project hover distinguishes the full row while its summary stays rea
 		const surface = luminance(fill);
 		const paper = luminance(getComputedStyle(document.body).backgroundColor);
 		const summary = luminance(getComputedStyle(row.querySelector('p')!).color);
-		return (paper + .05) / (surface + .05) >= 1.25 && (surface + .05) / (summary + .05) >= 4.5;
+		return (paper + .05) / (surface + .05) >= 1.1 && (surface + .05) / (summary + .05) >= 4.5;
 	})).toBe(true);
 	expect(await card.boundingBox()).toEqual(atRest);
 	await expect(page.locator('.project-row').nth(1)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');

@@ -49,7 +49,8 @@ for (const scenario of [
 		await page.emulateMedia({colorScheme:scenario.scheme,reducedMotion:'no-preference'});
 		await freezeTransitions(page);
 		// A flat diagnostic texture makes escaping image corners measurable.
-		await page.route(`**/assets/projects/${scenario.asset}`, route => route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><path fill="#f0f" d="M0 0h160v160H0z"/></svg>'}));
+		const texture = new RegExp(`/assets/projects/(${scenario.asset.replace('.', '\\.')}|icons/${scenario.slug}-\\d+\\.webp)$`);
+		await page.route(texture, route => route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><path fill="#f0f" d="M0 0h160v160H0z"/></svg>'}));
 		await page.goto('/projects/');
 		await expect.poll(() => page.evaluate(() => localStorage.getItem('skipAnimation'))).toBe('TRUE');
 		await page.addStyleTag({content:'.site-shell[inert] .project-art, .project-hero { visibility: hidden; }'});

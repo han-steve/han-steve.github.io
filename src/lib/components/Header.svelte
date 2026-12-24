@@ -129,7 +129,7 @@
 				/* Use the system preference. */
 			}
 			dark = saved === 'dark' || (saved !== 'light' && media.matches);
-			document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+			paintTheme();
 		};
 		const stored = (event: StorageEvent) => {
 			if (event.key === 'theme' || event.key === null) sync();
@@ -145,9 +145,14 @@
 			window.removeEventListener('storage', stored);
 		};
 	});
+	function paintTheme() {
+		document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+		for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'))
+			meta.content = dark ? '#18181b' : '#ffffff';
+	}
 	function toggleTheme() {
 		dark = !dark;
-		document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+		paintTheme();
 		try {
 			localStorage.setItem('theme', dark ? 'dark' : 'light');
 		} catch {
@@ -156,7 +161,7 @@
 	}
 </script>
 <div class="entrance-backdrop" class:running={introRunning} bind:this={backdrop} aria-hidden="true"></div>
-<header class="site-header">
+<header class="site-header" data-sveltekit-preload-code="viewport">
 	<div class="header-identity" bind:this={identity}>
 		<p class="header-greeting"><span class="greeting-hi">Hi,</span> <span class="greeting-im">I'm</span></p>
 		<svelte:element this={isHome ? 'h1' : 'div'} class="header-name"><a href="/">Steve Han.</a></svelte:element>
@@ -174,7 +179,7 @@
 		</p>
 	</div>
 	<div class="header-controls">
-		<nav aria-label="Main navigation" data-sveltekit-preload-code="viewport">
+		<nav aria-label="Main navigation">
 			{#each routes as route}
 				<a
 					class="route"

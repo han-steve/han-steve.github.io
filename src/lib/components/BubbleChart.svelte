@@ -546,6 +546,13 @@ let nodes = $derived(technologies.map((tech, index) => ({
 let maxRadius = $derived(Math.max(0, ...technologies.map(tech => tech.proficiency)) * BUBBLE_SIZE_SCALE * 2);
 </script>
 
+<!-- The bubbles are drawn in the browser. Without scripts, list the same tools instead of a blank space. -->
+<noscript>
+    <style>.bubble-chart-container { display: none !important; }</style>
+    <ul class="tool-list">
+        {#each technologies as tech}<li><strong>{tech.name}</strong> {tech.description}</li>{/each}
+    </ul>
+</noscript>
 <div class="bubble-chart-container"
     style:--chart-width={browser ? width + 'px' : undefined}
     style:--chart-mobile-height={MOBILE_CHART_HEIGHT + 'px'}>

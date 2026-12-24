@@ -21,13 +21,14 @@ export const experience: ExperienceItem[] = [
 		role: 'Senior Software Engineer',
 		period: '2023 — present',
 		location: 'San Mateo, California',
-		description: 'I build infrastructure for our internal Slack agents. My earlier work was on GPU inference clusters and our Ray platform for training and batch jobs.',
+		description: 'I work on our Slack-based agent and the platform behind it, which also powers automatic model optimization and our software factory. My earlier work was on GPU inference clusters and our Ray platform for training and batch jobs.',
 		sections: [
 			{
 				title: 'Agent infrastructure',
 				body: [
-					'Built the Slack integration and Kubernetes infrastructure for an internal agent platform used by about 1,000 people a month. The agent gets tagged about 2,000 times a day in Slack.',
-					'Built a Kubernetes sandbox provider with agent-sandbox and gVisor. Wrote Temporal workflows to release idle sandboxes and reconnect each Slack session to its files in cloud storage.',
+					'Helped build a Slack-based agent and the Kubernetes infrastructure it runs on. About 1,000 people use it each month, and it gets tagged about 2,000 times a day.',
+					'We also use the platform to power other agents, such as automatic model optimization and our software factory.',
+					'Built a Kubernetes sandbox provider with agent-sandbox and gVisor. I use Temporal to orchestrate the sandbox lifecycle, so a sandbox is recycled after just 2 minutes of inactivity. The next message in the Slack thread reconnects it to its files in cloud storage.',
 					'Questions from users of our ML Platform used to interrupt our team throughout the day. I built a Slack bot to help researchers debug their training jobs. It’s handled over 6,000 messages.',
 					'Contributed to agent infrastructure for Build, Roblox’s tool for creating games from text prompts.'
 				]
@@ -59,8 +60,7 @@ export const experience: ExperienceItem[] = [
 					'Maintained Kubeflow, Istio, the LLM Batch API, and production Kubernetes clusters with more than 3,000 nodes.',
 					'Adapted KubeRay to Roblox’s schedulers and built the Go job service and dashboard. The platform handled more than 100 jobs a day.',
 					'I built the Ray training environment and enabled RDMA between GPU nodes. The 3D foundation model team could train in our data center at lower cost than on AWS. The team also processed petabytes of data with Ray, and I enabled EFA for training on AWS.',
-					'Built a cloud IDE by integrating Coder with Ray. The workspace ran on the Ray head node, so researchers could keep their editor open while idle GPU workers scaled to zero.',
-					'Used Seekable OCI (SOCI) to load container image data on demand and speed up workspace startup.'
+					'Built a cloud IDE by integrating Coder with Ray. The workspace ran on the Ray head node, so researchers could keep their editor open while idle GPU workers scaled to zero.'
 				],
 				articles: [{
 					title: 'Running AI Inference at Scale in the Hybrid Cloud',

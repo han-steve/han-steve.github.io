@@ -104,7 +104,7 @@ test('project artwork stays beside its title while video uses an independent ful
 		expect(logo!.y + logo!.height).toBeGreaterThan(video!.y + video!.height);
 		expect(Math.abs(video!.width / video!.height - 16 / 9)).toBeLessThan(.01);
 		await expect(page.locator('.project-title-art img')).toHaveAttribute('src', '/assets/projects/trill.png');
-		await expect(page.locator('.media-poster')).toHaveAttribute('src', '/assets/video/trill-ramen-poster.jpg');
+		await expect(page.locator('.media-poster')).toHaveAttribute('src', '/assets/video/trill-ramen-poster.webp');
 		await expect(page.locator('.media-poster')).toHaveCSS('view-transition-name', 'none');
 	}
 });
@@ -139,7 +139,7 @@ test('quiet circles, circular focus and raised theme handle stay clear in both t
  }
  await page.goto('/projects/self-steering-scooter/');
  await expect(page.locator('.project-title-art img')).toHaveAttribute('src','/assets/projects/scooter-model.png');
- await expect(page.locator('.media-poster')).toHaveAttribute('src','/assets/projects/scooter-opening.jpg');
+ await expect(page.locator('.media-poster')).toHaveAttribute('src','/assets/projects/scooter-opening.webp');
  const alpha=await page.locator('.project-title-art img').evaluate(async element=>{
   const image=element as HTMLImageElement;await image.decode();
   const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;

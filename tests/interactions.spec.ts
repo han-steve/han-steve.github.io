@@ -255,7 +255,7 @@ test('homepage additions follow the original bio and bubbles', async ({ page }) 
 	const main = page.getByRole('main');
 	const paragraphs = main.locator(':scope > p');
 	await expect(paragraphs).toHaveCount(5);
-	await expect(paragraphs.nth(0)).toHaveText("I'm currently building the Machine Learning Platform for the metaverse at Roblox.");
+	await expect(paragraphs.nth(0)).toHaveText("I'm currently building agent infrastructure for the metaverse at Roblox, where I started on the Machine Learning Platform.");
 	await expect(paragraphs.nth(1)).toContainText('Previously, I interned twice at Amazon, where I built serverless full-stack applications');
 	await expect(paragraphs.nth(2)).toHaveText(
 		"I love learning new technologies and understanding how things work from first principles. My passion is to use computing to build scalable automations, create delightful interactions, and enhance our well-being. To these ends, I've learned the following tools. The sizes are proportional to my proficiency. You can poke at them to learn more."

@@ -46,4 +46,9 @@
 		.preview:has(.description) .description { grid-column: 1 / -1; margin-top: .15rem; }
 	}
 	@media (prefers-reduced-motion: reduce) { .preview { transition: none; } }
+	@media print {
+		.preview, .preview:has(.description) { display: block; padding: 0; margin: 0 0 6pt; break-inside: avoid; }
+		.preview img, .preview svg { display: none; }
+		.preview .copy, .preview:has(.description) .copy { display: grid; gap: 0; }
+	}
 </style>

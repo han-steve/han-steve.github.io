@@ -1,21 +1,22 @@
 <script lang="ts">
-	import type { Project } from '$lib/projects';
+	import { iconSet, iconSizes, type Project } from '$lib/projects';
 	import { page } from '$app/stores';
 	import { isSheetRoute, shallowPath } from '$lib/sheet-navigation';
 	import { projectTransitionSlug } from '$lib/stores';
+	import { warmProject } from '$lib/warm-project';
 	let { project }: { project: Project } = $props();
 	const covered = $derived(!!shallowPath($page.state) || isSheetRoute($page.route.id));
 	const moving = $derived(!covered && $projectTransitionSlug === project.slug);
 </script>
 
-<a class="project-row" href="/projects/{project.slug}" aria-label="Explore {project.title}">
+<a use:warmProject={project} class="project-row" href="/projects/{project.slug}" aria-label="Explore {project.title}">
 	<div class="project-art {project.slug}">
 		<span class="project-tile-surface" data-project-surface={project.slug}
 			style:view-transition-name={moving ? `project-${project.slug}-surface` : 'none'}></span>
 		<!-- The icon carries its own clip; its background expands independently. -->
 		<span class="project-icon {project.slug}"
 			style:view-transition-name={moving ? `project-${project.slug}-art` : 'none'}>
-			{#if project.image}<img src={project.image} alt="" width="160" height="160" loading="lazy" />
+			{#if project.image}<img srcset={iconSet(project.slug)} sizes={iconSizes} src={project.image} alt="" width="160" height="160" loading="lazy" decoding="async" />
 			{:else}<span class="project-glyph" aria-hidden="true">{project.glyph}</span>{/if}
 		</span>
 	</div>

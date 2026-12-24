@@ -263,7 +263,7 @@ test('direct project reload closes to the archive and Sunrise shows the circuit 
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/projects/project-sunrise/');
 	await page.reload();
-	await expect(page.locator('.media-poster')).toHaveAttribute('src', '/assets/projects/sunrise-circuit-board.jpg');
+	await expect(page.locator('.media-poster')).toHaveAttribute('src', '/assets/projects/sunrise-circuit-board.webp');
 	await page.getByRole('link', { name: 'Close project', exact: true }).click();
 	await expect(page).toHaveURL(/\/projects\/$/);
 	await expect(page.getByRole('link', { name: 'Explore Project Sunrise', exact: true }).locator('img')).toHaveAttribute('src', '/assets/projects/sunrise-hardware.png');

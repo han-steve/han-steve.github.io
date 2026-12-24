@@ -1,6 +1,6 @@
 <script lang="ts">
 	import VideoEmbed from './VideoEmbed.svelte';
-	import { projects, type Project } from '$lib/projects';
+	import { iconSet, iconSizes, projects, type Project } from '$lib/projects';
 	let { project }: { project: Project } = $props();
 	const next = $derived(projects[(projects.findIndex(item => item.slug === project.slug) + 1) % projects.length]);
 
@@ -45,7 +45,7 @@
 	<header class="project-intro">
 		<div class="project-heading">
 			<div class="project-title-art project-icon {project.slug}" style:view-transition-name={`project-${project.slug}-art`}>
-				{#if project.image}<img src={project.image} alt="" width="96" height="96" />
+				{#if project.image}<img srcset={iconSet(project.slug)} sizes={iconSizes} src={project.image} alt="" width="96" height="96" />
 				{:else}<span aria-hidden="true">{project.glyph}</span>{/if}
 			</div>
 			<div class="project-heading-copy"><h1 id="project-title" tabindex="-1">{project.title}</h1>
@@ -115,6 +115,9 @@
 							{/if}
 							<figcaption>{figure.caption}</figcaption>
 						</figure>
+					{/if}
+					{#if section.demo === 'scooter-balance'}
+						{#await import('./ScooterBalance.svelte') then { default: ScooterBalance }}<ScooterBalance />{/await}
 					{/if}
 				</div>
 			{/each}
